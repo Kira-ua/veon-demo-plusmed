@@ -1,0 +1,31 @@
+---
+// Client photo in AVIF + WebP with srcset (files prepared in public/images/<slug>-<width>.<ext>).
+interface Props {
+  slug: string;
+  widths: number[];
+  alt: string;
+  sizes: string;
+  ratio?: [number, number];
+  eager?: boolean;
+  priority?: boolean;
+  class?: string;
+}
+const { slug, widths, alt, sizes, ratio = [4, 5], eager = false, priority = false, class: cls } = Astro.props;
+const set = (ext: string) => widths.map((w) => `/images/${slug}-${w}.${ext} ${w}w`).join(", ");
+const largest = widths[widths.length - 1];
+const mid = widths.find((w) => w >= 400) ?? largest;
+const height = Math.round((mid * ratio[1]) / ratio[0]);
+---
+<picture class={cls} data-rec="R-S05">
+  <source type="image/avif" srcset={set("avif")} sizes={sizes} />
+  <source type="image/webp" srcset={set("webp")} sizes={sizes} />
+  <img
+    src={`/images/${slug}-${mid}.webp`}
+    width={mid}
+    height={height}
+    alt={alt}
+    loading={eager ? "eager" : "lazy"}
+    decoding="async"
+    fetchpriority={priority ? "high" : undefined}
+  />
+</picture>

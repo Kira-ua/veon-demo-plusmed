@@ -1,0 +1,37 @@
+---
+import "../styles/tokens.css";
+import "../styles/global.css";
+
+interface Props { lang: string; title: string; description: string; canonical?: string; metaRec?: string; }
+const { lang, title, description, canonical, metaRec } = Astro.props;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add("js")</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-rec={metaRec}>{title}</title>
+    <meta name="description" content={description} data-rec={metaRec} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#F4F3EF" />
+    <link rel="icon" href="/images/logo.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/literata-cyrillic-600-normal.woff2" as="font" type="font/woff2" crossorigin data-rec="R-S06" />
+    <slot name="head" />
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">{lang.startsWith("uk") ? "До змісту" : lang.startsWith("ru") ? "К содержанию" : "Skip to content"}</a>
+    <slot name="header" />
+    <main id="main"><slot /></main>
+    <slot name="footer" />
+    <script src="../scripts/reveal.ts"></script>
+  </body>
+</html>
+<style is:global>
+  /* Floor 34, kept next to <html>/<body> for the per-folder Hallmark check (same rule as global.css) */
+  html { overflow-x: clip; }
+  body { overflow-x: clip; }
+</style>

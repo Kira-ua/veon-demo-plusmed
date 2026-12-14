@@ -1,0 +1,46 @@
+---
+import { centres, messenger } from "../data/plusmed";
+import Section from "./Section.astro";
+import CallButton from "./CallButton.astro";
+import MessengerLink from "./MessengerLink.astro";
+import CentreMark from "./CentreMark.astro";
+import FutureLink from "./FutureLink.astro";
+const list = [centres.korsh, centres.lend];
+---
+<Section id="zapys" rec="R-107" class="zapys block">
+  <div class="container">
+    <div class="block__head">
+      <h2 class="block__title">Як записатися</h2>
+    </div>
+    <ol class="steps">
+      <li><span class="steps__n num">1</span>Оберіть центр.</li>
+      <li><span class="steps__n num">2</span>Зателефонуйте або напишіть у Viber чи Messenger.</li>
+      <li><span class="steps__n num">3</span>Адміністратор підтвердить час прийому в робочі години центру.</li>
+    </ol>
+
+    <div class="zapys__cols">
+      {list.map((c) => (
+        <div class={`zcol zcol--${c.id}`} data-rec="R-109">
+          <h3 class="zcol__title"><CentreMark centre={c.id}>{c.name}</CentreMark></h3>
+          <p class="zcol__hours">{c.hours[0].days} {c.hours[0].time}, {c.hours[1].days} {c.hours[1].time}, {c.hours[2].days} {c.hours[2].time}</p>
+          <div class="zcol__actions">
+            <CallButton phone={c.phones[0]} tone="primary" wide />
+            <CallButton phone={c.phones[1]} tone="outline" label="або" wide />
+          </div>
+          <div class="zcol__msg">
+            {c.viber && <MessengerLink kind="viber" href={c.viber} />}
+            <MessengerLink kind="messenger" href={messenger} />
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="zapys__online">
+      <p class="zapys__mode">Прийом офлайн у центрі або онлайн-консультація.</p>
+      <div class="zapys__submit">
+        <FutureLink variant="button" note="Онлайн-заявка з'явиться в повній версії сайту">Надіслати онлайн-заявку</FutureLink>
+        <p class="zapys__now">Зараз запис за телефоном <a class="link-tel" href={`tel:${centres.korsh.phones[0].tel}`}>{centres.korsh.phones[0].display}</a> або <a class="link-tel" href={`tel:${centres.lend.phones[0].tel}`}>{centres.lend.phones[0].display}</a></p>
+      </div>
+    </div>
+  </div>
+</Section>

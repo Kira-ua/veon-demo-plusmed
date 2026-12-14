@@ -1,0 +1,39 @@
+---
+import { centres, socials, messenger } from "../data/plusmed";
+import CentreMark from "./CentreMark.astro";
+import FutureLink from "./FutureLink.astro";
+const list = [centres.korsh, centres.lend];
+const pages = ["Репродуктологія", "Алергологічний центр", "Гінекологія", "Сімейна медицина", "Лікарі", "Ціни", "Відгуки", "Сертифікати та ліцензії", "Новини"];
+---
+<footer class="ft">
+  <div class="container ft__in">
+    <div class="ft__brand">
+      <a class="hd__logo" href="#top" aria-label="Медичний центр «Плюсмед», на початок сторінки">
+        <img src="/images/logo.svg" width="44" height="44" alt="" />
+        <span class="hd__brand">Плюсмед<span class="hd__brand-sub">медичний центр</span></span>
+      </a>
+      <p class="ft__small">Ліцензія МОЗ № 326 від 07.04.2016. ISO 9001:2015.</p>
+    </div>
+    {list.map((c) => (
+      <div class="ft__col">
+        <p class="ft__head"><CentreMark centre={c.id}>{c.name}</CentreMark></p>
+        <p>{c.street}<span class="visually-hidden">;</span></p>
+        {c.phones.map((p) => <p><a class="link-tel" href={`tel:${p.tel}`}>{p.display}</a><span class="visually-hidden">; </span></p>)}
+      </div>
+    ))}
+    <div class="ft__col">
+      <p class="ft__head">Розділи</p>
+      <ul class="ft__pages">{pages.map((p) => <li><FutureLink>{p}</FutureLink></li>)}</ul>
+    </div>
+    <div class="ft__col">
+      <p class="ft__head">Соцмережі</p>
+      <ul class="ft__social">
+        {socials.map((s) => <li><a class="link-tel" href={s.href} target="_blank" rel="noopener">{s.name}<span class="visually-hidden"> (відкриється в новій вкладці)</span></a></li>)}
+        <li><a class="link-tel" href={messenger} target="_blank" rel="noopener">Messenger<span class="visually-hidden"> (відкриється в новій вкладці)</span></a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container ft__bottom">
+    <p class="ft__small">© 2026 Медичний центр «Плюсмед», Ужгород</p>
+  </div>
+</footer>

@@ -1,0 +1,33 @@
+---
+import { centres } from "../data/plusmed";
+import Section from "./Section.astro";
+import MessengerLink from "./MessengerLink.astro";
+import CentreMark from "./CentreMark.astro";
+const list = [centres.korsh, centres.lend];
+---
+<Section id="kontakty" class="kontakty">
+  <div class="container">
+    <h2 class="block__title kontakty__title">Контакти двох центрів</h2>
+  </div>
+  <div class="addr">
+    {list.map((c) => (
+      <address class={`addr__col addr__col--${c.id}`}>
+        <div class="addr__in">
+          <p class="addr__name"><CentreMark centre={c.id}>{c.name}</CentreMark></p>
+          <p class="addr__street">{c.address}</p>
+          <dl class="addr__hours">
+            {c.hours.map((h) => (<><dt>{h.days}</dt><dd class="num">{h.time}</dd></>))}
+          </dl>
+          <p class="addr__phones">
+            {c.phones.map((p) => <span><a class="link-tel" href={`tel:${p.tel}`}>{p.display}</a><span class="visually-hidden">; </span></span>)}
+          </p>
+          <p><a class="link-tel addr__mail" href={`mailto:${c.email}`}>{c.email}</a></p>
+          <div class="addr__actions">
+            <a class="btn btn--route" href={c.mapQuery} target="_blank" rel="noopener">Маршрут у Google Maps<span class="visually-hidden"> (відкриється в новій вкладці)</span></a>
+            {c.viber && <MessengerLink kind="viber" href={c.viber} tone={c.id === "korsh" ? "outline-light" : "outline"} rec="R-109" />}
+          </div>
+        </div>
+      </address>
+    ))}
+  </div>
+</Section>

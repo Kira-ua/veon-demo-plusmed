@@ -1,0 +1,62 @@
+---
+import { centres, doctors } from "../data/plusmed";
+import Section from "./Section.astro";
+import Picture from "./Picture.astro";
+import CallButton from "./CallButton.astro";
+import MessengerLink from "./MessengerLink.astro";
+
+const k = centres.korsh;
+const l = centres.lend;
+const sk = doctors.find((d) => d.slug === "skrypynets")!;
+const bu = doctors.find((d) => d.slug === "buleza")!;
+---
+<Section id="hero" rec="R-101,R-S01,R-S07" class="hero">
+  <div class="container hero__head">
+    <h1 class="hero__title" data-rec="W-R001">Два центри «Плюсмед» в Ужгороді</h1>
+    <p class="hero__lead">Репродуктологія — на Коршинського, 11. Алергологія і сімейні лікарі — на Лендьєла, 4а.</p>
+  </div>
+
+  <div class="doors">
+    <article class="door door--korsh" data-centre="korsh" aria-labelledby="door-korsh">
+      <div class="door__body">
+        <h2 class="door__name" id="door-korsh">{k.name}</h2>
+        <p class="door__addr">{k.street}</p>
+        <p class="door__hours">{k.hours[0].days} {k.hours[0].time}, {k.hours[1].days} {k.hours[1].time}</p>
+        <div class="door__actions">
+          <CallButton phone={k.phones[0]} tone="signal" class="door__call" />
+          <div class="door__more">
+            <span class="visually-hidden">; </span><a class="link-tel" href={`tel:${k.phones[1].tel}`}>{k.phones[1].display}</a>
+            <MessengerLink kind="viber" href={k.viber!} tone="outline-light" rec="R-109" />
+          </div>
+        </div>
+      </div>
+      <figure class="door__figure">
+        <Picture slug={sk.slug} widths={sk.widths} alt={`${sk.surname} ${sk.names}, ${sk.role.toLowerCase()}`} sizes="(min-width: 1024px) 300px, 72px" eager priority class="door__photo" />
+        <figcaption class="door__cap">{sk.surname} {sk.names}</figcaption>
+      </figure>
+    </article>
+
+    <article class="door door--lend" data-centre="lend" aria-labelledby="door-lend">
+      <div class="door__body">
+        <h2 class="door__name" id="door-lend">{l.name}</h2>
+        <p class="door__addr">{l.street}</p>
+        <p class="door__hours">{l.hours[0].days} {l.hours[0].time}, {l.hours[1].days} {l.hours[1].time}</p>
+        <div class="door__actions">
+          <CallButton phone={l.phones[0]} tone="primary" class="door__call" />
+          <div class="door__more">
+            <span class="visually-hidden">; </span><a class="link-tel" href={`tel:${l.phones[1].tel}`}>{l.phones[1].display}</a>
+          </div>
+        </div>
+      </div>
+      <figure class="door__figure">
+        <Picture slug={bu.slug} widths={bu.widths} alt={`${bu.surname} ${bu.names}, ${bu.role.toLowerCase()}`} sizes="(min-width: 1024px) 300px, 72px" eager class="door__photo" />
+        <figcaption class="door__cap">{bu.surname} {bu.names}</figcaption>
+      </figure>
+    </article>
+    <span class="doors__seam" aria-hidden="true"></span>
+  </div>
+
+  <div class="container hero__foot">
+    <a class="link-line" href="#derzhprohrama">Безпліддя за державною програмою</a>
+  </div>
+</Section>

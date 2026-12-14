@@ -1,0 +1,90 @@
+---
+import { centres } from "../data/plusmed";
+import Section from "./Section.astro";
+import CallButton from "./CallButton.astro";
+import CentreMark from "./CentreMark.astro";
+import FutureLink from "./FutureLink.astro";
+const k = centres.korsh;
+const l = centres.lend;
+const others = ["Урологія та андрологія", "Гістероскопія", "Аналізи та підготовка", "Дерматовенерологія", "Ендокринологія", "Косметологія"];
+---
+<Section id="potreby" rec="R-103" class="potreby block">
+  <div class="container">
+    <div class="block__head">
+      <h2 class="block__title">З чим ви звертаєтесь</h2>
+      <p class="block__lead">Кожен напрям приймає свій центр. Колір плитки відповідає адресі й телефону.</p>
+    </div>
+
+    <div class="tiles">
+      <article class="tile tile--korsh tile--big" data-light="korsh" data-reveal>
+        <h3 class="tile__title">Безпліддя та ЕКЗ</h3>
+        <ul class="tile__list">
+          <li>ЕКЗ, зокрема ICSI і PICSI</li>
+          <li>Внутрішньоматкова інсемінація</li>
+          <li>Донорські програми</li>
+          <li>Лікування безпліддя за державною програмою</li>
+        </ul>
+        <p class="tile__price">Консультація репродуктолога <span class="num">1010 грн</span></p>
+        <p class="tile__where"><CentreMark centre="korsh">{k.street}</CentreMark></p>
+        <div class="tile__actions">
+          <CallButton phone={k.phones[0]} tone="signal" />
+          <FutureLink>Детальніше про репродуктологію</FutureLink>
+        </div>
+      </article>
+
+      <article class="tile tile--lend" data-light="lend" data-reveal style="--reveal-delay:40ms">
+        <h3 class="tile__title">Алергія у дітей і дорослих</h3>
+        <ul class="tile__list">
+          <li>Алергологія та імунологія</li>
+          <li>Педіатрія</li>
+          <li>Соляна кімната</li>
+        </ul>
+        <p class="tile__price">Перший прийом алерголога-імунолога <span class="num">1000 грн</span></p>
+        <p class="tile__where"><CentreMark centre="lend">{l.street}</CentreMark></p>
+        <div class="tile__actions">
+          <CallButton phone={l.phones[0]} tone="primary" />
+          <FutureLink>Детальніше</FutureLink>
+        </div>
+      </article>
+
+      <article class="tile tile--lend" data-light="lend" data-reveal style="--reveal-delay:80ms">
+        <h3 class="tile__title">Сімейний лікар і декларація</h3>
+        <p class="tile__text">Декларацію підписують педіатр, терапевт-ендокринолог і сімейний лікар-алерголог. У день підписання консультація сімейного лікаря безкоштовна.</p>
+        <p class="tile__where"><CentreMark centre="lend">{l.street}</CentreMark></p>
+        <div class="tile__actions">
+          <CallButton phone={l.phones[0]} tone="primary" />
+          <FutureLink>Заявка на декларацію онлайн</FutureLink>
+        </div>
+      </article>
+
+      <article class="tile tile--both" data-light="both" data-reveal style="--reveal-delay:120ms">
+        <div class="tile__main">
+          <h3 class="tile__title">Вагітність і УЗД</h3>
+          <ul class="tile__list">
+            <li>Ведення вагітності</li>
+            <li>Пренатальний скринінг Astraia</li>
+            <li>КТГ плоду</li>
+            <li>УЗД, зокрема дитяче</li>
+          </ul>
+        </div>
+        <div class="tile__side">
+          <p class="tile__text">Уточніть в адміністратора, в якому центрі вам зручніше прийти.</p>
+          <div class="tile__duo">
+            <p class="tile__where"><CentreMark centre="korsh">{k.short}</CentreMark><span class="visually-hidden">:</span></p>
+            <a class="link-tel" href={`tel:${k.phones[0].tel}`}>{k.phones[0].display}</a>
+            <p class="tile__where"><CentreMark centre="lend">{l.short}</CentreMark><span class="visually-hidden">:</span></p>
+            <a class="link-tel" href={`tel:${l.phones[0].tel}`}>{l.phones[0].display}</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="others" data-others>
+      <h3 class="others__title">Інші напрямки</h3>
+      <button class="others__toggle" type="button" aria-expanded="false" aria-controls="others-list" data-others-toggle>Показати всі</button>
+      <ul class="others__list" id="others-list">
+        {others.map((o) => <li><FutureLink>{o}</FutureLink></li>)}
+      </ul>
+    </div>
+  </div>
+</Section>

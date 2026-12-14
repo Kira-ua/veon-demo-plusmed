@@ -1,0 +1,28 @@
+---
+import { centres, prices } from "../data/plusmed";
+import Section from "./Section.astro";
+import CentreMark from "./CentreMark.astro";
+import FutureLink from "./FutureLink.astro";
+const label = (c: "korsh" | "lend" | "both") => (c === "both" ? "обидва центри" : centres[c].short);
+---
+<Section id="tsiny" rec="R-104" class="tsiny block">
+  <div class="container tsiny__in">
+    <div class="block__head tsiny__head">
+      <h2 class="block__title">Орієнтовні ціни</h2>
+      <p class="tsiny__note">Ціни можуть відрізнятися від фактичних. Точну вартість назве адміністратор під час запису.</p>
+    </div>
+    <ul class="prices">
+      {prices.map((p, i) => (
+        <li class="price" data-light={p.centre} data-reveal style={`--reveal-delay:${i * 40}ms`}>
+          <span class="price__name">{p.name}</span>
+          <span class="price__where"><CentreMark centre={p.centre}>{label(p.centre)}</CentreMark></span>
+          <span class="price__sum num">{p.sum} грн</span>
+        </li>
+      ))}
+    </ul>
+    <div class="tsiny__foot">
+      <p>У прайсі понад 500 позицій. Консультацію можна отримати офлайн або онлайн.</p>
+      <FutureLink>Повний прайс</FutureLink>
+    </div>
+  </div>
+</Section>

@@ -1,0 +1,59 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import CallSheet from "../components/CallSheet.astro";
+import Potreby from "../components/Potreby.astro";
+import Derzhprohrama from "../components/Derzhprohrama.astro";
+import Likari from "../components/Likari.astro";
+import Tsiny from "../components/Tsiny.astro";
+import Dovira from "../components/Dovira.astro";
+import Zapys from "../components/Zapys.astro";
+import Kontakty from "../components/Kontakty.astro";
+import Footer from "../components/Footer.astro";
+import CallBar from "../components/CallBar.astro";
+import "../styles/site.css";
+import { centres, socials } from "../data/plusmed";
+
+const title = "Плюсмед Ужгород — репродуктологія та алергологія";
+const description = "Два центри «Плюсмед» в Ужгороді: репродуктологія і лікування безпліддя на Коршинського, 11, алергологія та сімейні лікарі на Лендьєла, 4а. Запис за телефоном.";
+
+const clinic = (c: typeof centres.korsh, specialty: string[]) => ({
+  "@type": "MedicalClinic",
+  name: `${c.name} «Плюсмед»`,
+  telephone: c.phones.map((p) => p.tel),
+  email: c.email,
+  medicalSpecialty: specialty,
+  hasMap: c.mapQuery,
+  address: { "@type": "PostalAddress", streetAddress: c.street, addressLocality: "Ужгород", addressCountry: "UA" },
+  openingHoursSpecification: [
+    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: c.hours[0].time.slice(0, 5), closes: c.hours[0].time.slice(6) },
+    { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: c.hours[1].time.slice(0, 5), closes: c.hours[1].time.slice(6) },
+  ],
+});
+const jsonld = {
+  "@context": "https://schema.org",
+  "@type": "MedicalOrganization",
+  name: "Медичний центр «Плюсмед»",
+  sameAs: socials.map((s) => s.href),
+  subOrganization: [clinic(centres.korsh, ["Gynecologic", "Obstetric"]), clinic(centres.lend, ["Pediatric", "PrimaryCare"])],
+};
+---
+<Base lang="uk" title={title} description={description} metaRec="W-R002">
+  <Fragment slot="head">
+    <script type="application/ld+json" data-rec="W-R004" set:html={JSON.stringify(jsonld)} />
+  </Fragment>
+  <Header slot="header" />
+  <Hero />
+  <Potreby />
+  <Derzhprohrama />
+  <Likari />
+  <Tsiny />
+  <Dovira />
+  <Zapys />
+  <Kontakty />
+  <Footer slot="footer" />
+  <CallBar slot="footer" />
+  <CallSheet slot="footer" />
+</Base>
+<script src="../scripts/main.ts"></script>

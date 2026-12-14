@@ -1,0 +1,28 @@
+---
+// Mobile: choose a centre and call. Native <dialog>: Esc closes, focus returns to the opener (script in index).
+import { centres } from "../data/plusmed";
+import CallButton from "./CallButton.astro";
+import MessengerLink from "./MessengerLink.astro";
+import CentreMark from "./CentreMark.astro";
+const list = [centres.korsh, centres.lend];
+---
+<dialog class="sheet" id="call-sheet" aria-labelledby="sheet-title" data-rec="R-102">
+  <div class="sheet__head">
+    <h2 class="sheet__title" id="sheet-title">Куди телефонуємо?</h2>
+    <button class="sheet__close" type="button" data-sheet-close aria-label="Закрити">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  {list.map((c) => (
+    <section class={`sheet__centre sheet__centre--${c.id}`} aria-label={c.name}>
+      <p class="sheet__name"><CentreMark centre={c.id}>{c.name}</CentreMark></p>
+      <p class="sheet__addr">{c.street}</p>
+      <p class="sheet__hours">{c.hours[0].days} {c.hours[0].time}, {c.hours[1].days} {c.hours[1].time}</p>
+      <div class="sheet__actions">
+        <CallButton phone={c.phones[0]} tone={c.id === "korsh" ? "primary" : "primary"} wide />
+        <a class="link-tel" href={`tel:${c.phones[1].tel}`}>або {c.phones[1].display}</a>
+        {c.viber && <MessengerLink kind="viber" href={c.viber} rec="R-109" />}
+      </div>
+    </section>
+  ))}
+</dialog>

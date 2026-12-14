@@ -1,0 +1,11 @@
+---
+// Centre label: colour square + text. Colour never carries meaning alone (the address is always written).
+import type { CentreId } from "../data/plusmed";
+interface Props { centre: CentreId | "both"; class?: string; }
+const { centre, class: cls } = Astro.props;
+---
+<span class:list={["mark", cls]} data-centre={centre}>
+  {centre !== "lend" && <span class="mark__sq mark__sq--korsh" aria-hidden="true"></span>}
+  {centre !== "korsh" && <span class="mark__sq mark__sq--lend" aria-hidden="true"></span>}
+  <span class="mark__txt"><slot /></span>
+</span>

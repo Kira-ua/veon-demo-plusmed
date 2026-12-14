@@ -1,0 +1,66 @@
+/* Hallmark · shape: two-door split → colour-coded index · genre: editorial · theme: custom · job: book · idea: "Два кольори логотипу — дві адреси: сайт як указівник у холі клініки, колір центру підписує кожну послугу, лікаря, ціну і телефон" · vibe: "спокійний указівник у холі, живі обличчя лікарів"
+ * paper: #F4F3EF · accent: #50B2CE · display: Literata · body: Onest · hero: дві двері центрів на всю ширину, текст біля шва, портрети біля зовнішніх країв · nav: два ряди, центри з кольоровими мітками + якорі + «Записатися» · footer: світлий колодязь, колонки за центрами · imagery: client photos · signature: дві двері в кольорах логотипа з лікарями і номерами
+ * axes: light/roman-serif/cool · posture: full-palette · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V5 · weakest: P/E, крупна антиква адрес і номерів, портрети на полях своїх центрів, зміна щільності блоків; контраст блакитного лише з чорнильним текстом */
+/* Client design tokens from design/concept.md (veon-concept: colors, fonts). */
+@font-face { font-family: "Literata"; font-style: normal; font-weight: 600; font-display: swap; src: url("/fonts/literata-cyrillic-600-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Literata"; font-style: normal; font-weight: 600; font-display: swap; src: url("/fonts/literata-latin-600-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Onest"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/onest-cyrillic-400-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Onest"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/onest-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Onest"; font-style: normal; font-weight: 600; font-display: swap; src: url("/fonts/onest-cyrillic-600-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Onest"; font-style: normal; font-weight: 600; font-display: swap; src: url("/fonts/onest-latin-600-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root {
+  /* colour roles */
+  --color-bg: #F4F3EF;            /* paper */
+  --color-text: #0F2436;          /* ink */
+  --color-muted: #54626C;
+  --color-well: #E8EBE8;
+  --color-rule: #C3CCCF;
+  --color-primary: #1B5280;       /* Коршинського, 11 — синій логотипа */
+  --color-on-primary: #F4F3EF;
+  --color-on-primary-muted: #B8CEDF;
+  --color-sky: #DCEEF4;           /* Лендьєла, 4а — поле */
+  --color-accent: #50B2CE;        /* сигнал, блакитний логотипа */
+  --color-korsh: var(--color-primary);
+  --color-lend: var(--color-accent);
+  --color-focus: var(--color-primary);
+  --color-accent-ink: #0F2436;    /* text on accent fills */
+  --color-scrim: rgba(15, 36, 54, 0.55);
+
+  /* type */
+  --font-display: "Literata", Georgia, serif;
+  --font-body: "Onest", system-ui, sans-serif;
+  --fs-display: clamp(2.125rem, 1.35rem + 3.3vw, 4.75rem);   /* 34 → 76 */
+  --fs-section: clamp(1.75rem, 1.35rem + 1.7vw, 2.75rem);    /* 28 → 44 */
+  --fs-title: clamp(1.375rem, 1.2rem + 0.75vw, 1.75rem);     /* 22 → 28 */
+  --fs-lead: clamp(1.1875rem, 1.13rem + 0.25vw, 1.3125rem);  /* 19 → 21 */
+  --fs-body: 1.0625rem;                                       /* 17 */
+  --fs-small: 0.9375rem;                                      /* 15 */
+  --lh-display: 1.05;
+  --lh-head: 1.15;
+  --lh-text: 1.6;
+
+  /* space: 4/8 scale */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 40px; --s-7: 64px; --s-8: 96px; --s-9: 144px;
+  --space: clamp(1rem, 0.6rem + 1.6vw, 1.5rem);
+  --container: 1320px;
+  --block: clamp(64px, 3rem + 6vw, 144px);
+
+  /* shape */
+  --radius: 6px;
+  --radius-photo: 8px;
+  --tap: 48px;
+  --btn-h: 52px;
+  --shadow: 0 1px 2px rgba(15, 36, 54, 0.08);
+
+  /* motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 420ms;
+  --dur-fast: 220ms;
+
+  --header-h: 72px;
+}
+@media (min-width: 1024px) {
+  :root { --header-h: 112px; }
+}

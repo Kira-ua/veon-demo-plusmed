@@ -1,0 +1,21 @@
+---
+import Section from "./Section.astro";
+import Picture from "./Picture.astro";
+import FutureLink from "./FutureLink.astro";
+---
+<Section id="dovira" rec="R-105" class="dovira">
+  <div class="container dovira__in">
+    <figure class="dovira__fig">
+      <Picture slug="team" widths={[480, 800, 1120]} ratio={[1120, 1100]} alt="Лікарка і лікар «Плюсмед» на тлі синьої стіни" sizes="(min-width: 1024px) 420px, 100vw" class="dovira__photo" />
+    </figure>
+    <div class="dovira__body">
+      <h2 class="dovira__title">Ліцензія МОЗ, ISO 9001 і 103 відгуки</h2>
+      <ul class="facts">
+        <li class="fact"><p class="fact__main">Ліцензія МОЗ № 326</p><p class="fact__sub">від 07.04.2016</p></li>
+        <li class="fact"><p class="fact__main">ISO 9001:2015</p><p class="fact__sub">сертифікат № UA.IF.GMS.269-24 від 31.12.2024<span class="visually-hidden">;</span></p></li>
+        <li class="fact"><p class="fact__main">103 відгуки, оцінка 5,0</p><p class="fact__sub"><FutureLink>Читати відгуки</FutureLink></p></li>
+        <li class="fact"><p class="fact__main">Перший Закарпатський репродуктологічний центр</p><p class="fact__sub"><FutureLink>Сертифікати та ліцензії</FutureLink></p></li>
+      </ul>
+    </div>
+  </div>
+</Section>

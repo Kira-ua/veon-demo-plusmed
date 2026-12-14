@@ -1,0 +1,48 @@
+---
+import { centres, doctors, type CentreId } from "../data/plusmed";
+import Section from "./Section.astro";
+import Picture from "./Picture.astro";
+import FutureLink from "./FutureLink.astro";
+const groups: { id: CentreId; tab: string }[] = [
+  { id: "korsh", tab: "Коршинського, 11" },
+  { id: "lend", tab: "Лендьєла, 4а" },
+];
+---
+<Section id="likari" class="likari block">
+  <div class="container">
+    <div class="block__head">
+      <h2 class="block__title">26 лікарів, понад 90 % — кандидати медичних наук</h2>
+      <p class="block__lead">Оберіть центр, щоб побачити лікарів, які там приймають.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Центр" data-active="korsh">
+      {groups.map((g, i) => (
+        <button class="tabs__tab" type="button" role="tab" id={`tab-${g.id}`} aria-controls={`panel-${g.id}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1} data-centre={g.id}>
+          <span class={`mark__sq mark__sq--${g.id}`} aria-hidden="true"></span>{g.tab}
+        </button>
+      ))}
+    </div>
+
+    {groups.map((g) => {
+      const c = centres[g.id];
+      const list = doctors.filter((d) => d.centre === g.id);
+      return (
+        <div class={`docs docs--${g.id} docs--n${list.length}`} role="tabpanel" id={`panel-${g.id}`} aria-labelledby={`tab-${g.id}`} tabindex="0">
+          <h3 class="docs__heading">{c.name}, {c.street}</h3>
+          <ul class="docs__grid">
+            {list.map((d, i) => (
+              <li class:list={["doc", i === 0 && "doc--lead"]}>
+                <Picture slug={d.slug} widths={d.widths} alt={`${d.surname} ${d.names}`} sizes={i === 0 ? "(min-width: 1024px) 420px, 80vw" : "(min-width: 1024px) 240px, 45vw"} class="doc__photo" />
+                <p class="doc__name">{d.surname} <span>{d.names}</span></p>
+                <p class="doc__role">{d.role}</p>
+                <a class="link-tel doc__tel" href={`tel:${c.phones[0].tel}`}>{c.phones[0].display}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      );
+    })}
+
+    <p class="likari__more"><FutureLink>Усі лікарі центру</FutureLink></p>
+  </div>
+</Section>

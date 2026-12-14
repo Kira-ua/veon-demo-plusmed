@@ -1,0 +1,27 @@
+---
+import { centres } from "../data/plusmed";
+import Section from "./Section.astro";
+import MessengerLink from "./MessengerLink.astro";
+import FutureLink from "./FutureLink.astro";
+const k = centres.korsh;
+---
+<Section id="derzhprohrama" class="dp on-dark">
+  <div class="container dp__in">
+    <div class="dp__claim">
+      <h2 class="dp__title">Лікування безпліддя за державною програмою</h2>
+      <p class="dp__fact">Репродуктологічний центр «Плюсмед» має договір з НСЗУ і надає послуги з лікування безпліддя за державною програмою.</p>
+    </div>
+    <div class="dp__path">
+      <ol class="dp__steps">
+        <li>Зателефонуйте в Репродуктологічний центр.</li>
+        <li>Прийдіть на консультацію репродуктолога.</li>
+        <li>Лікар пояснить умови програми і які документи потрібні.</li>
+      </ol>
+      <a class="dp__phone" href={`tel:${k.phones[0].tel}`}><span class="visually-hidden">Подзвонити </span><span class="num">{k.phones[0].display}</span></a>
+      <div class="dp__actions">
+        <MessengerLink kind="viber" href={k.viber!} tone="outline-light" rec="R-109" />
+        <FutureLink>Умови програми</FutureLink>
+      </div>
+    </div>
+  </div>
+</Section>
